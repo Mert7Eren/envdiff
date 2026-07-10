@@ -1,5 +1,7 @@
 # envdiff
 
+[![CI](https://github.com/Mert7Eren/envdiff/actions/workflows/ci.yml/badge.svg)](https://github.com/Mert7Eren/envdiff/actions/workflows/ci.yml)
+
 **Solve "works on my machine" in 30 seconds.**
 
 Snapshot a dev environment on two machines, diff them, and see the differences ranked by how likely they are to be the culprit — tool versions first, env noise last. Secrets are masked before anything touches disk.
