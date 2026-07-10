@@ -1,0 +1,4 @@
+node_modules/
+dist/
+*.envdiff.json
+.DS_Store

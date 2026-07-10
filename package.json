@@ -1,0 +1,33 @@
+{
+  "name": "envdiff-cli",
+  "version": "0.1.0",
+  "description": "Solve \"works on my machine\" — snapshot and diff dev environments across machines.",
+  "type": "module",
+  "bin": {
+    "envdiff": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "node --experimental-strip-types src/index.ts",
+    "test": "npm run build && node --test \"dist/test/*.test.js\""
+  },
+  "keywords": [
+    "environment",
+    "diff",
+    "devtools",
+    "debugging",
+    "works-on-my-machine",
+    "cli"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0"
+  }
+}
