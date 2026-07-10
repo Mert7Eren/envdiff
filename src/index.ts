@@ -11,6 +11,7 @@ Usage:
   envdiff snapshot [-o file.json]   Capture this machine's environment
   envdiff compare <left> <right>    Diff two snapshots, ranked by suspicion
     --json                          Machine-readable output
+  envdiff init-ci                   Add a GitHub Actions workflow that snapshots your CI runner
   envdiff --version | --help
 
 Examples:
@@ -61,6 +62,18 @@ async function main(): Promise<number> {
         console.log(renderDiff(entries, left.hostname, right.hostname));
       }
       return entries.length > 0 ? 1 : 0; // diff-style exit code
+    }
+    case "init-ci": {
+      const { mkdir } = await import("node:fs/promises");
+      const target = ".github/workflows/envdiff.yml";
+      const { CI_WORKFLOW, CI_HELP_AFTER } = await import("./ci.js");
+      await mkdir(".github/workflows", { recursive: true });
+      await writeFile(target, CI_WORKFLOW, { flag: "wx" }).catch((e: NodeJS.ErrnoException) => {
+        if (e.code === "EEXIST") throw new Error(`${target} already exists — delete it first`);
+        throw e;
+      });
+      console.log(CI_HELP_AFTER);
+      return 0;
     }
     case "--version":
     case "-v":
