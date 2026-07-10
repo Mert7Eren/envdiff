@@ -1,5 +1,5 @@
 {
-  "name": "envdiff-cli",
+  "name": "envdiffer",
   "version": "0.1.0",
   "description": "Solve \"works on my machine\" — snapshot and diff dev environments across machines.",
   "type": "module",
@@ -26,6 +26,13 @@
     "cli"
   ],
   "license": "MIT",
+  "author": "Mert Eren Sahin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mert7Eren/envdiff.git"
+  },
+  "homepage": "https://github.com/Mert7Eren/envdiff#readme",
+  "bugs": "https://github.com/Mert7Eren/envdiff/issues",
   "devDependencies": {
     "typescript": "^5.6.0",
     "@types/node": "^22.0.0"
