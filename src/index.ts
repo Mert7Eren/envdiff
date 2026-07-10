@@ -1,0 +1,75 @@
+#!/usr/bin/env node
+import { readFile, writeFile } from "node:fs/promises";
+import { takeSnapshot, ENVDIFF_VERSION } from "./snapshot.js";
+import { compare } from "./compare.js";
+import { renderSnapshotSummary, renderDiff } from "./render.js";
+import type { Snapshot } from "./types.js";
+
+const HELP = `envdiff ${ENVDIFF_VERSION} — solve "works on my machine"
+
+Usage:
+  envdiff snapshot [-o file.json]   Capture this machine's environment
+  envdiff compare <left> <right>    Diff two snapshots, ranked by suspicion
+  envdiff --version | --help
+
+Examples:
+  envdiff snapshot -o mine.json        # on your machine
+  envdiff snapshot -o theirs.json      # on the machine where it breaks
+  envdiff compare mine.json theirs.json
+`;
+
+async function loadSnapshot(file: string): Promise<Snapshot> {
+  const raw = await readFile(file, "utf-8");
+  // Tolerate UTF-8 BOM — PowerShell's Out-File and many Windows editors add one.
+  const parsed = JSON.parse(raw.replace(/^﻿/, ""));
+  if (!parsed.envdiffVersion || !parsed.tools) {
+    throw new Error(`${file} is not an envdiff snapshot`);
+  }
+  return parsed as Snapshot;
+}
+
+async function main(): Promise<number> {
+  const [cmd, ...args] = process.argv.slice(2);
+
+  switch (cmd) {
+    case "snapshot": {
+      const oIdx = args.indexOf("-o");
+      const outFile = oIdx !== -1 ? args[oIdx + 1] : null;
+      const snap = await takeSnapshot();
+      if (outFile) {
+        await writeFile(outFile, JSON.stringify(snap, null, 2));
+        console.log(renderSnapshotSummary(snap));
+        console.log(`\nSaved to ${outFile}`);
+      } else {
+        console.log(JSON.stringify(snap, null, 2));
+      }
+      return 0;
+    }
+    case "compare": {
+      const [leftFile, rightFile] = args;
+      if (!leftFile || !rightFile) {
+        console.error("Usage: envdiff compare <left.json> <right.json>");
+        return 2;
+      }
+      const [left, right] = await Promise.all([loadSnapshot(leftFile), loadSnapshot(rightFile)]);
+      const entries = compare(left, right);
+      console.log(renderDiff(entries, left.hostname, right.hostname));
+      return entries.length > 0 ? 1 : 0; // diff-style exit code
+    }
+    case "--version":
+    case "-v":
+      console.log(ENVDIFF_VERSION);
+      return 0;
+    default:
+      console.log(HELP);
+      return cmd && cmd !== "--help" && cmd !== "-h" ? 2 : 0;
+  }
+}
+
+main().then(
+  (code) => process.exit(code),
+  (err) => {
+    console.error(`error: ${err instanceof Error ? err.message : err}`);
+    process.exit(2);
+  },
+);
