@@ -10,6 +10,7 @@ const HELP = `envdiff ${ENVDIFF_VERSION} — solve "works on my machine"
 Usage:
   envdiff snapshot [-o file.json]   Capture this machine's environment
   envdiff compare <left> <right>    Diff two snapshots, ranked by suspicion
+    --json                          Machine-readable output
   envdiff --version | --help
 
 Examples:
@@ -46,14 +47,19 @@ async function main(): Promise<number> {
       return 0;
     }
     case "compare": {
-      const [leftFile, rightFile] = args;
+      const json = args.includes("--json");
+      const [leftFile, rightFile] = args.filter((a) => a !== "--json");
       if (!leftFile || !rightFile) {
-        console.error("Usage: envdiff compare <left.json> <right.json>");
+        console.error("Usage: envdiff compare <left.json> <right.json> [--json]");
         return 2;
       }
       const [left, right] = await Promise.all([loadSnapshot(leftFile), loadSnapshot(rightFile)]);
       const entries = compare(left, right);
-      console.log(renderDiff(entries, left.hostname, right.hostname));
+      if (json) {
+        console.log(JSON.stringify({ left: left.hostname, right: right.hostname, differences: entries }, null, 2));
+      } else {
+        console.log(renderDiff(entries, left.hostname, right.hostname));
+      }
       return entries.length > 0 ? 1 : 0; // diff-style exit code
     }
     case "--version":

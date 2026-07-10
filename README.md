@@ -66,7 +66,7 @@ Env values are masked by name pattern (`*KEY*`, `*TOKEN*`, `*SECRET*`, ...) **an
 
 - [ ] `--ci` mode: compare against a GitHub Actions runner profile
 - [ ] Custom tool probes via `.envdiffrc`
-- [ ] `envdiff compare --json` machine-readable output
+- [x] `envdiff compare --json` machine-readable output
 
 ## License
 
