@@ -6,7 +6,7 @@
 
 Snapshot a dev environment on two machines, diff them, and see the differences ranked by how likely they are to be the culprit — tool versions first, env noise last. Secrets are masked before anything touches disk.
 
-<!-- TODO: demo.gif here before launch -->
+![envdiff compare demo](docs/demo.svg)
 
 ## Why
 
@@ -51,6 +51,19 @@ left = merts-laptop, right = ci-runner
 
 Exit code is `1` when differences exist (diff convention), so it drops into scripts and CI.
 
+## "Why does it only break in CI?"
+
+```bash
+envdiff init-ci
+```
+
+Writes `.github/workflows/envdiff.yml` — every CI run uploads a snapshot of the runner's environment as an artifact. Download it and diff against your machine:
+
+```bash
+gh run download -n envdiff-snapshot
+envdiff compare mine.json ci-snapshot.json
+```
+
 ## What gets captured
 
 | Section | Contents |
@@ -66,7 +79,7 @@ Env values are masked by name pattern (`*KEY*`, `*TOKEN*`, `*SECRET*`, ...) **an
 
 ## Roadmap
 
-- [ ] `--ci` mode: compare against a GitHub Actions runner profile
+- [x] `init-ci`: snapshot your CI runner via GitHub Actions artifact
 - [ ] Custom tool probes via `.envdiffrc`
 - [x] `envdiff compare --json` machine-readable output
 
