@@ -5,13 +5,15 @@
 
 **Solve "works on my machine" in 30 seconds.**
 
-Snapshot a dev environment on two machines, diff them, and see the differences ranked by how likely they are to be the culprit — tool versions first, env noise last. Secrets are masked before anything touches disk.
+You know the drill: the code runs fine on your machine, your teammate pulls it — and it breaks. Same code, different computers. `envdiff` takes a snapshot of both environments, diffs them, and tells you the most likely culprit first: a missing tool, a different Node version, one env var. No more "what version do you have?" ping-pong.
+
+Secrets are masked before anything touches disk, so snapshots are safe to send to a teammate.
 
 ![envdiff compare demo](docs/demo.svg)
 
 ## Why
 
-"Works on my machine" is never magic. It's a different Node version, a missing tool on PATH, or one env var. Finding *which one* by hand takes an hour. `envdiff` finds it in seconds.
+"Works on my machine" is never magic. It's a different Node version, a missing tool on PATH, or one env var. Finding *which one* by hand takes an hour of back-and-forth. `envdiff` finds it in seconds — and ranks the differences so the real suspect is at the top, not buried under noise.
 
 ## Install
 
