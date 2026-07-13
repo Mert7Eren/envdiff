@@ -29,10 +29,10 @@
   "author": "Mert Eren Sahin",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Mert7Eren/envdiff.git"
+    "url": "git+https://github.com/mertdotdev/envdiff.git"
   },
-  "homepage": "https://github.com/Mert7Eren/envdiff#readme",
-  "bugs": "https://github.com/Mert7Eren/envdiff/issues",
+  "homepage": "https://github.com/mertdotdev/envdiff#readme",
+  "bugs": "https://github.com/mertdotdev/envdiff/issues",
   "devDependencies": {
     "typescript": "^5.6.0",
     "@types/node": "^22.0.0"

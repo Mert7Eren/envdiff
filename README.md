@@ -1,6 +1,6 @@
 # envdiff
 
-[![CI](https://github.com/Mert7Eren/envdiff/actions/workflows/ci.yml/badge.svg)](https://github.com/Mert7Eren/envdiff/actions/workflows/ci.yml)
+[![CI](https://github.com/mertdotdev/envdiff/actions/workflows/ci.yml/badge.svg)](https://github.com/mertdotdev/envdiff/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/envdiffer)](https://www.npmjs.com/package/envdiffer)
 
 **Solve "works on my machine" in 30 seconds.**
