@@ -9,7 +9,7 @@ You know the drill: the code runs fine on your machine, your teammate pulls it â
 
 Secrets are masked before anything touches disk, so snapshots are safe to send to a teammate.
 
-![envdiff compare demo](docs/envdiff-demo.gif)
+![envdiff compare demo](https://raw.githubusercontent.com/mertdotdev/envdiff/main/docs/envdiff-demo.gif)
 
 ## Why
 

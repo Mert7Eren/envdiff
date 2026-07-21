@@ -18,7 +18,7 @@ jobs:
         with:
           node-version: 20
       - name: Capture environment snapshot
-        run: npx envdiff-cli snapshot -o ci-snapshot.json
+        run: npx envdiffer snapshot -o ci-snapshot.json
       - uses: actions/upload-artifact@v4
         with:
           name: envdiff-snapshot

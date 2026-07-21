@@ -5,7 +5,7 @@ import { collectEnv } from "./collectors/env.js";
 import { collectPath } from "./collectors/path.js";
 import type { Snapshot } from "./types.js";
 
-export const ENVDIFF_VERSION = "0.1.0";
+export const ENVDIFF_VERSION = "0.1.1";
 
 export async function takeSnapshot(): Promise<Snapshot> {
   return {
